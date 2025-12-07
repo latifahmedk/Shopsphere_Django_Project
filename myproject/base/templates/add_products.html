@@ -1,0 +1,48 @@
+{% extends 'main.html' %}
+{% block content %}
+
+<div class="product-form-container">
+    <h2>Add New Product</h2>
+
+    <form action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="product-form-grid">
+
+            <div>
+                <label>Product Category</label>
+                <select name="category">
+                    <option disabled selected>Select Category</option>
+                    {% for i in all_categories %}
+                        <option value="{{ i.category_name }}">{{ i.category_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Product Name</label>
+                <input type="text" name="product_name">
+            </div>
+
+            <div class="full-row">
+                <label>Product Description</label>
+                <input type="text" name="product_desc">
+            </div>
+
+            <div>
+                <label>Price (₹)</label>
+                <input type="number" name="product_price">
+            </div>
+
+            <div>
+                <label>Product Image</label>
+                <input type="file" name="product_image">
+            </div>
+
+            <button class="product-submit-btn">Add Product</button>
+
+        </div>
+    </form>
+</div>
+
+{% endblock %}
